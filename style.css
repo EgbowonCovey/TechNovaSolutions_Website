@@ -1,0 +1,765 @@
+
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  font-family: Arial, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  margin: 0px;
+  background-image: url('CompanyImages/company_background_image.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+:root {
+  --header-height: 80px;
+  --container-max: 1500px;
+  --container-gutter: 24px;
+}
+
+/*start of header*/
+.top-header {
+  height: var(--header-height);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 4px 15px 8px 15px;
+  background-color: black;
+  text-align: center;  
+  width: 100%;
+  position: fixed; /* so the top header stays on top of the page */
+  top: 0;
+  z-index: 1000;
+  border-radius: 0;
+  border-bottom: 2px solid darkblue;
+}
+  
+.top-header .logo {
+  font-weight: 700;
+  font-size: 25px;
+  font-style: italic;
+  color: #764ba2;  
+}
+
+main {
+  margin-top: calc(var(--header-height) + 20px);
+  padding: 20px;
+}
+
+main .mini-intro {
+  text-align: center;
+  font-size: 13px;
+  color:#333;
+  max-width: 800px;
+  padding: 2px 0;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 20px;
+  padding-left: 30px;
+  margin: 0px;
+}
+
+.main-nav li {
+  margin-right: 0;
+  flex-shrink: 0; /*no shrinking*/
+}
+
+.main-nav ul li a {
+  color: #fff;
+  text-decoration: bold;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 0px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.main-nav ul li a:hover {
+  text-decoration: underline;
+  color: maroon;
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    padding: 3px 10px; /* tighter for mobile */
+  }
+  .main-nav ul li a {
+    padding: 5px 10px; /* still on mobile */
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav ul {
+    gap: 8px;
+  }
+  .main-nav ul li a {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+.welcome-message {
+  padding: 30px 0;
+  font-size: 15px;
+  color: blue;
+  margin-right: 20px;
+  text-decoration: double;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 15px;
+  color: #444;
+  padding: 40px;
+  line-height: 1.6;
+  position: relative;
+}
+/*end of header*/
+
+
+
+
+/*start of everything Home section below*/
+.video-container {
+  margin: 20px 0;
+  text-align: center; 
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0, 0.15);
+  background: black; /*black background for loading state*/
+}
+
+.video-container:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transform: translateY(-5px);
+}
+
+.video-container iframe {
+  border-radius: 12px;
+  display: block;
+  border: none;
+}
+
+/*mobile devices design*/
+@media (max-width: 768px) {
+  .video-container iframe {
+      width: 100%;
+      height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+  .video-container iframe {
+    height: 250px;
+  }
+}
+
+#home h2, #subcription h2, #services h2, #call-to-action h2 {
+  text-align: left; 
+  color: darkblue;
+}
+
+.brand-introduction .lead {
+  color: black;
+  font-size: 20px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  background-color: darkgray;
+}
+
+.brand-introduction .note {
+  color: black;
+  font-size: 15px;
+  text-align: right;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 6px;
+  padding: 15px;
+  margin: 10px 0;
+  background-color: darkgray;
+}
+
+.brand-introduction blockquote {
+  background-color: whitesmoke;
+  border-left: 4px solid #4CAF50;
+  padding: 15px;
+  margin: 15px 0;
+  font-style: italic;
+}
+
+
+/* home container */
+#home {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.home-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(var(--container-max), 96%);
+  max-width: var(--container-max);
+  margin-top: 0 auto 24px auto;
+  padding: 20px;
+  background-color: gainsboro;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 10px;
+}
+
+/*end of everything Home section above*/
+
+
+/*start of everything subscription section below*/
+.subscription-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(var(--container-max), 96%);
+  max-width: var(--container-max);
+  margin: 24px auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 8px;
+}
+form label{
+    display: block;
+    margin-bottom: 5px;
+}
+
+form input, form textarea{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+form input[type="submit"]{
+    background-color: #333;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 15px;
+}
+/*end of everything subscription section above*/
+
+
+
+/*start of everything Service section below*/
+.services-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(var(--container-max), 96%);
+  max-width: var(--container-max);
+  margin: 24px auto;
+  padding: 20px;
+  background-color: gainsboro;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 8px;
+}
+
+#services img [alt="TECHNOVA SOLUTIONS Services"] {
+  /*height: 50px;*/
+  max-width: 100%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.services-container p {
+  text-align: center;
+  font-weight: 300;
+  padding: 10px;
+}
+
+.services-container .mini-intro {
+  padding: 10px;
+  font-size: 16px;
+  max-width: 800px;
+  padding: 5px 0;
+  line-height: 1.7;
+  font-weight: 300;
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  justify-content: center;
+  /*align-items: stretch;
+  width: 100%;
+  align-content: start;*/
+}
+
+.service-card {
+  background: darkgray;
+  color: inherit;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 280px;
+  height: 100%;
+}
+
+.image-box {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  /*border-radius: 6px;*/
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+
+.service-card img  {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.service-card .info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 15px;
+  text-align: center;
+}
+
+.service-card .name {
+  font-weight: 300;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.service-card .price {
+  font-family: cursive;
+  font-size: 15px;
+  color: green;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.service-card .button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: darkgreen;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px rgba(11,114,239,0.18);
+  white-space: nowrap; /*no text wrapping*/
+  min-width: fit-content;
+  margin-top: 10px;
+}
+
+.service-card .button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(11,114,239,0.22);
+}
+
+.badge {
+  position: absolute;
+  background: yellowgreen;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .home-container, .services-container, .subscription-container {
+    padding: 10px;
+
+  }
+}
+/* responsive breakpoints */
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .service-card .button {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+}
+/*end of everything Service section above*/
+
+/*start of everything Call-to-Action section below*/
+.call-to-action-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  margin-bottom: -20px; /*makes footer closer to call to action*/
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: black;
+  text-align: center;
+  box-shadow: none;
+  border-radius: 0;
+  margin-left: calc(-1 * calc(var(--header-height) + 20px));
+  margin-right: calc(-1 * calc(var(--header-height) + 20px));
+  width: calc(100% + 2 * calc(var(--header-height) + 20px));
+}
+
+.cta-btn {
+  cursor: pointer;
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: black;
+  background: white;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px rgba(11,114,239,0.18);
+  white-space: nowrap; /*no text wrapping*/
+  min-width: fit-content;
+}
+
+.cta-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(11,114,239,0.22);
+}
+
+/*this below is general image styling setting. NOT USEFUL ANYORE*/
+/*img {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}*/
+
+
+/*About us Webpage*/
+.about-us-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(var(--container-max), 96%);
+  max-width: var(--container-max);
+  margin: 24px auto;
+  padding: 20px;
+  background-color: gainsboro;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 10px;
+}
+
+.about-us-container .lead {
+  text-align: center;
+  max-width: 1500px;
+  margin: 30px auto;
+  padding: 0;
+}
+
+.about-us-container .lead p  {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #2c3e50;
+  margin: 20px 0;
+  padding: 20px;
+  background: darkgray;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: left; /* Keep text left-aligned for readability */
+}
+
+.about-us-container {
+  background: linear-gradient(135deg);
+  border: 1px solid #e9ecef;
+}
+
+.mission-card .tagline,
+.vision-card .tagline {
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+  color: #444;
+  margin: 15px 0;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.mission-card .mini-intro,
+.vision-card .mini-intro {
+  text-align: center;
+  font-size: 15px;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.7;
+  padding: 10px 0;
+}
+
+/* Mission & Vision cards (simple, readable) */
+.mission-card,
+.vision-card {
+  max-width: 100%;
+  background: rgba(255,255,255,0.96);
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 18px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.mission-card h3,
+.vision-card h3 {
+  text-align: center;
+  margin: 30px 0 8px;
+  padding: 0;
+  font-size: 1.15rem;
+  color: #0b72ef;
+}
+
+
+.mission-card img,
+.vision-card img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.mission-card p,
+.vision-card p {
+  padding: 10px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* responsive tweaks: stack if narrow */
+@media (max-width: 900px) {
+  .mission-card,
+  .vision-card {
+    padding: 14px;
+  }
+}
+
+
+
+/*Contact Us Webpage*/
+#get-in-touch {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 20px;
+}
+
+.get-in-touch-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: gainsboro;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  margin: 20px auto;
+  max-width: 1000px;
+}
+
+.get-in-touch-container h2 {
+  text-align: center;
+  color: black;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.get-in-touch-container img {
+  border-radius: 10px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  height: auto;
+}
+
+.get-in-touch-container p {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+ 
+/*form styling gun gun */
+#get-in-touch form {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto 0;
+  padding: 20px;
+}
+
+#get-in-touch form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+#get-in-touch form input,
+#get-in-touch form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+#get-in-touch form input:focus,
+#get-in-touch form textarea:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+#get-in-touch form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#get-in-touch form input[type="submit"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  width: auto;
+  margin: 10px auto;
+  display: block;
+}
+
+#get-in-touch form input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+@media (max-width: 480px) {
+  .get-in-touch-container {
+    padding: 15px;
+  }
+  .get-in-touch-container h2 {
+    font-size: 1.5rem;
+  }
+  #get-in-touch form input,
+  #get-in-touch form textarea {
+    padding: 10px;
+  }
+}
+
+/* Footer */
+.footer {
+  background: #111;
+  color: white;
+  padding: 40px 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer .email {
+  color: lightblue;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.about-us-button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: darkblue;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px rgba(11,114,239,0.18);
+  white-space: nowrap; /*no text wrapping*/
+  min-width: fit-content;
+}
+
+
+.contact-us-button {
+  cursor: pointer;
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: darkblue;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px rgba(11,114,239,0.18);
+  white-space: nowrap; /*no text wrapping*/
+  min-width: fit-content;
+}
+
+.about-us-button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(11,114,239,0.22);
+}
+
+
+.contact-us-button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(11,114,239,0.22);
+}
+
+
+.footer div{
+  width: 45%;
+}
+
