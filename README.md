@@ -20,4 +20,5 @@ Design Highlights:
 - Corporate color scheme with modern navy and gradient backgrounds for professionalism
 
 Submission Format:
+
 All files (HTML, CSS, image/video assets, and this write-up) are included in a single folder named "CoveyEgbowon_TechNovaSolutions" for submission.
